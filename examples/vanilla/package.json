@@ -1,0 +1,15 @@
+{
+  "name": "tiny-artboard-vanilla-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "tiny-artboard": "workspace:*",
+    "vite": "catalog:"
+  }
+}

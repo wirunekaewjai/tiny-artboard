@@ -1,0 +1,64 @@
+{
+  "name": "tiny-artboard",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Wirune Kaewjai",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./registry": {
+      "types": "./dist/registry.d.mts",
+      "default": "./dist/registry.mjs"
+    },
+    "./studio": {
+      "types": "./dist/studio.d.ts",
+      "default": "./dist/studio.js"
+    },
+    "./frame": {
+      "types": "./dist/frame.d.ts",
+      "default": "./dist/frame.js"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/clean-dist.mjs && vp pack && node scripts/copy-templates.mjs",
+    "check": "vp check",
+    "dev:example": "pnpm --dir examples/sveltekit dev",
+    "dev:vanilla": "pnpm --dir examples/vanilla dev",
+    "build:example": "pnpm --dir examples/sveltekit build",
+    "build:vanilla": "pnpm --dir examples/vanilla build",
+    "format": "vp fmt .",
+    "lint": "vp fmt --check . && vp lint .",
+    "pretest:e2e": "pnpm run build",
+    "test": "vp test",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@solidjs/web": "^2.0.5",
+    "nunjucks": "^3.2.4",
+    "solid-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@types/node": "26.6.12",
+    "@types/nunjucks": "3.2.7",
+    "lucide": "1.93.0",
+    "typescript": "7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "vite": "^6.0.0 || ^7.0.0 || ^8.0.0"
+  }
+}

@@ -1,0 +1,28 @@
+{% for cssImport in cssImports %}
+import {{ cssImport | dump | safe }};
+{% endfor %}
+import { mountFrame } from {{ frameEntryImport | dump | safe }};
+import * as entryModule from {{ entryImport | dump | safe }};
+
+const sections = entryModule.sections ?? entryModule.default ?? [];
+const themes = entryModule.themes ?? [];
+
+mountFrame({
+  target: document.getElementById('artboard-frame-root'),
+  sections,
+  themes,
+});
+
+if (import.meta.hot) {
+  import.meta.hot.accept({{ entryImport | dump | safe }}, (nextModule) => {
+    if (!nextModule) return;
+    window.dispatchEvent(
+      new CustomEvent('tiny-artboard:frame-updated', {
+        detail: {
+          sections: nextModule.sections ?? nextModule.default ?? [],
+          themes: nextModule.themes ?? [],
+        },
+      }),
+    );
+  });
+}

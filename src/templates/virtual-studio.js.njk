@@ -1,0 +1,26 @@
+import { mountStudio } from {{ studioEntryImport | dump | safe }};
+import * as entryModule from {{ entryImport | dump | safe }};
+
+const sections = entryModule.sections ?? entryModule.default ?? [];
+const themes = entryModule.themes ?? [];
+
+mountStudio({
+  target: document.getElementById('artboard-root'),
+  sections,
+  themes,
+  config: {{ configJson | safe }},
+});
+
+if (import.meta.hot) {
+  import.meta.hot.accept({{ entryImport | dump | safe }}, (nextModule) => {
+    if (!nextModule) return;
+    window.dispatchEvent(
+      new CustomEvent('tiny-artboard:entry-updated', {
+        detail: {
+          sections: nextModule.sections ?? nextModule.default ?? [],
+          themes: nextModule.themes ?? [],
+        },
+      }),
+    );
+  });
+}
